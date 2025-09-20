@@ -1,0 +1,33 @@
+# Core dependencies
+streamlit>=1.28.0
+pydantic>=2.4.0
+pyyaml>=6.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# API integrations
+fal-client>=0.2.0
+httpx>=0.25.0
+
+# Development and testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.11.0
+
+# Logging and monitoring
+structlog>=23.1.0
+
+# Optional: Enhanced YAML editing
+streamlit-ace>=0.1.1
+
+# Optional: Enhanced authentication
+streamlit-authenticator>=0.2.3
+
+# Image processing
+Pillow>=10.0.0
+
+# Desktop app dependencies
+pywebview[qt]>=4.0.0  # For desktop window wrapper
+pyinstaller>=5.0.0    # For building executables
+auto-py-to-exe>=2.40.0  # GUI for PyInstaller
+packaging>=21.0

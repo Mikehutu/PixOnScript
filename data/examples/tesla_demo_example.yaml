@@ -1,0 +1,47 @@
+metadata:
+  prompt_name: "Tesla Model 3 Demonstration"
+  base_style: "cinematic, photorealistic, 4K, futuristic, sleek design, high-tech ambiance, premium feel"
+  aspect_ratio: "16:9"
+  room_description: "Clean showroom or garage with professional lighting"
+  camera_setup: "Dynamic camera work showcasing product features with professional framing"
+  key_elements:
+    - "Tesla Model 3"
+    - "Charging port"
+    - "Touchscreen"
+    - "Door handles"
+    - "LED lights"
+  assembled_elements:
+    - "Electric vehicle"
+    - "Autopilot"
+    - "Supercharger"
+    - "Product in use"
+    - "User interaction"
+    - "Final showcase"
+  negative_prompts:
+    - "Blurry footage"
+    - "Poor lighting"
+    - "Cluttered background"
+    - "Shaky camera"
+    - "Low quality"
+
+timeline:
+  - sequence: 1
+    timestamp: "00:00-00:02"
+    action: "Opening shot establishing Tesla Model 3 and environment"
+    audio: "Professional ambient introduction"
+  - sequence: 2
+    timestamp: "00:02-00:04"
+    action: "Demonstration of primary Touchscreen with clear visual focus"
+    audio: "Clear demonstration sounds"
+  - sequence: 3
+    timestamp: "00:04-00:06"
+    action: "Showcase of Charging port and functionality"
+    audio: "Clear demonstration sounds"
+  - sequence: 4
+    timestamp: "00:06-00:07"
+    action: "Real-world usage showing Electric vehicle in natural context"
+    audio: "Natural product usage audio"
+  - sequence: 5
+    timestamp: "00:07-00:08"
+    action: "Final showcase of complete solution with professional framing"
+    audio: "Clean presentation audio"

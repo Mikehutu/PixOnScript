@@ -1,0 +1,78 @@
+name: Build Windows Executable
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:  # Allows manual triggering
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pyinstaller
+    
+    - name: Create directories
+      run: |
+        mkdir -p config
+        mkdir -p data
+    
+    - name: Build Windows executable
+      run: |
+        pyinstaller --onefile --windowed --name "Veo3AutomationDesktop" ^
+          --add-data "src;src" ^
+          --add-data "data;data" ^
+          --add-data "config;config" ^
+          --hidden-import "streamlit" ^
+          --hidden-import "requests" ^
+          --hidden-import "tkinter" ^
+          desktop_app.py
+    
+    - name: Create distribution package
+      run: |
+        mkdir windows_package
+        copy dist\Veo3AutomationDesktop.exe windows_package\
+        xcopy src windows_package\src\ /E /I
+        xcopy data windows_package\data\ /E /I
+        xcopy config windows_package\config\ /E /I
+        
+        # Create README
+        echo # Veo3 Automation Desktop - Windows > windows_package\README.txt
+        echo. >> windows_package\README.txt
+        echo ## Quick Start >> windows_package\README.txt
+        echo 1. Double-click Veo3AutomationDesktop.exe >> windows_package\README.txt
+        echo 2. Enter your API keys in the first tab >> windows_package\README.txt
+        echo 3. Click "Start Application" in App Control tab >> windows_package\README.txt
+        echo. >> windows_package\README.txt
+        echo ## Required API Keys >> windows_package\README.txt
+        echo - FAL.ai API Key: https://fal.ai/ >> windows_package\README.txt
+        echo - Brave Search API Key: https://brave.com/search/api/ >> windows_package\README.txt
+    
+    - name: Create ZIP package
+      run: |
+        Compress-Archive -Path windows_package\* -DestinationPath Veo3_Automation_Desktop_Windows.zip
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: veo3-automation-windows
+        path: Veo3_Automation_Desktop_Windows.zip
+    
+    - name: Upload executable only
+      uses: actions/upload-artifact@v3
+      with:
+        name: veo3-automation-exe-only
+        path: dist/Veo3AutomationDesktop.exe

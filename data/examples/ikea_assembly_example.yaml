@@ -1,0 +1,50 @@
+metadata:
+  prompt_name: "IKEA Furniture Assembly"
+  base_style: "cinematic, photorealistic, 4K, clean, Scandinavian aesthetic, bright natural lighting, minimalist"
+  aspect_ratio: "16:9"
+  room_description: "Modern, well-lit living room with wooden floors and clean surfaces"
+  camera_setup: "Smooth camera movements focusing on assembly details, starting wide and moving to close-ups"
+  key_elements:
+    - "IKEA furniture box"
+    - "Assembly instructions"
+    - "Wooden parts"
+    - "Hardware"
+    - "Tools"
+    - "Allen Key"
+    - "Cam Lock"
+    - "Wooden Dowel"
+  assembled_elements:
+    - "Completed product"
+    - "Person assembling"
+    - "Final result"
+    - "Completed bookshelf"
+  negative_prompts:
+    - "Blurry footage"
+    - "Poor lighting"
+    - "Cluttered background"
+    - "Shaky camera"
+    - "Low quality"
+    - "Damaged furniture"
+    - "Messy workspace"
+
+timeline:
+  - sequence: 1
+    timestamp: "00:00-00:02"
+    action: "Close-up of IKEA furniture box being opened, revealing neatly organized components"
+    audio: "Cardboard rustling, package opening sounds"
+  - sequence: 2
+    timestamp: "00:02-00:04"
+    action: "Hands carefully laying out Wooden parts, Hardware, Tools on clean work surface"
+    audio: "Gentle placing sounds, organized arrangement"
+  - sequence: 3
+    timestamp: "00:04-00:06"
+    action: "Time-lapse assembly sequence showing key connection points and Assembly instructions"
+    audio: "Assembly sounds, tool usage, rhythmic building"
+  - sequence: 4
+    timestamp: "00:06-00:07"
+    action: "Close-up detail shots of final assembly steps and Completed product"
+    audio: "Focused work sounds, precise assembly"
+  - sequence: 5
+    timestamp: "00:07-00:08"
+    action: "Smooth reveal of Completed bookshelf in context"
+    audio: "Satisfying completion sound, ambient atmosphere"
